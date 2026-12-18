@@ -320,7 +320,7 @@ function drawProfile(){
   [120,60,0,-60,-120].forEach(v=>{
     const y=base-v*sc;
     s.appendChild(mk('line',{x1:P+30,x2:W-8,y1:y,y2:y,stroke:v===0?'#4a5b80':LINE,'stroke-width':1,opacity:v===0?.9:.45}));
-    s.appendChild(txt((v>0?'+':'')+v+'%',4,y+4,{'text-anchor':'start','font-size':10}));
+    s.appendChild(txt('\u202D'+(v>0?'+':'')+v+'%\u202C',4,y+4,{'text-anchor':'start','font-size':10}));
   });
   const n=6, x0=P+34, gw=(W-x0-14)/n, bw=gw*0.28;
   DATA.cols.forEach((c,i)=>{
@@ -330,7 +330,7 @@ function drawProfile(){
       const hh=Math.abs(v)*sc, y=v>=0?base-hh:base;
       const x=cx-bw*1.1+ci*bw*1.15;
       s.appendChild(mk('rect',{x,y,width:bw,height:Math.max(hh,1.5),rx:3,fill:ci===0?C0:C1,opacity:.92}));
-      s.appendChild(txt((v>0?'+':'')+v+'%',x+bw/2,v>=0?y-6:y+hh+13,{'text-anchor':'middle','font-size':9.5,fill:ci===0?C0:C1}));
+      s.appendChild(txt('\u202D'+(v>0?'+':'')+v+'%\u202C',x+bw/2,v>=0?y-6:y+hh+13,{'text-anchor':'middle','font-size':9.5,fill:ci===0?C0:C1}));
     });
     s.appendChild(txt(AR[c],cx,H-34,{'text-anchor':'middle','font-size':12,fill:'#c3cee4'}));
   });
