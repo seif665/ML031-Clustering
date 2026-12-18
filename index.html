@@ -314,25 +314,25 @@ function drawScatter(){
 
 /* ---------- profile bars ---------- */
 function drawProfile(){
-  const W=600,H=330,P=34, base=190, top=30, bot=H-58;
+  const W=600,H=360,P=34, base=176, top=36, bot=H-72;
   const s=svgEl(W,H);
-  const maxAbs=120, sc=(bot-base)/maxAbs;
+  const maxAbs=120, sc=(bot-top)/2/maxAbs;
   [120,60,0,-60,-120].forEach(v=>{
     const y=base-v*sc;
-    s.appendChild(mk('line',{x1:P,x2:W-10,y1:y,y2:y,stroke:v===0?'#4a5b80':LINE,'stroke-width':1,opacity:v===0?.9:.5}));
-    s.appendChild(txt((v>0?'+':'')+v+'%',W-8,y+4,{'text-anchor':'start','font-size':10}));
+    s.appendChild(mk('line',{x1:P+30,x2:W-8,y1:y,y2:y,stroke:v===0?'#4a5b80':LINE,'stroke-width':1,opacity:v===0?.9:.45}));
+    s.appendChild(txt((v>0?'+':'')+v+'%',4,y+4,{'text-anchor':'start','font-size':10}));
   });
-  const n=6, gw=(W-P-24)/n, bw=gw*0.30;
+  const n=6, x0=P+34, gw=(W-x0-14)/n, bw=gw*0.28;
   DATA.cols.forEach((c,i)=>{
-    const cx=P+gw*i+gw/2;
+    const cx=x0+gw*i+gw/2;
     [0,1].forEach(ci=>{
       const v=DATA.profile_pct[String(ci)][i];
-      const h=Math.abs(v)*sc, y=v>=0?base-h:base;
-      const x=cx-bw+(ci*bw*1.12);
-      s.appendChild(mk('rect',{x,y,width:bw,height:Math.max(h,1.5),rx:3,fill:ci===0?C0:C1,opacity:.92}));
-      s.appendChild(txt((v>0?'+':'')+v+'%',x+bw/2,v>=0?y-5:y+h+13,{'text-anchor':'middle','font-size':9.5,fill:ci===0?C0:C1}));
+      const hh=Math.abs(v)*sc, y=v>=0?base-hh:base;
+      const x=cx-bw*1.1+ci*bw*1.15;
+      s.appendChild(mk('rect',{x,y,width:bw,height:Math.max(hh,1.5),rx:3,fill:ci===0?C0:C1,opacity:.92}));
+      s.appendChild(txt((v>0?'+':'')+v+'%',x+bw/2,v>=0?y-6:y+hh+13,{'text-anchor':'middle','font-size':9.5,fill:ci===0?C0:C1}));
     });
-    s.appendChild(txt(AR[c],cx,base+24,{'text-anchor':'middle','font-size':12,fill:'#c3cee4'}));
+    s.appendChild(txt(AR[c],cx,H-34,{'text-anchor':'middle','font-size':12,fill:'#c3cee4'}));
   });
   document.getElementById('profile').appendChild(s);
 }
@@ -350,7 +350,7 @@ function lineChart(el,vals,labels,opts){
   vals.forEach((v,i)=>{
     const hi=opts.hi===i;
     s.appendChild(mk('circle',{cx:X(i),cy:Y(v),r:hi?6:4,fill:hi?opts.color:'#0b1220',stroke:opts.color,'stroke-width':2}));
-    s.appendChild(txt(opts.fmt(v),X(i),Y(v)-12,{'text-anchor':'middle','font-size':10,fill:hi?opts.color:DIM}));
+    s.appendChild(txt(opts.fmt(v),X(i),Y(v)-14,{'text-anchor':'middle','font-size':10,fill:hi?opts.color:DIM}));
     s.appendChild(txt(labels[i],X(i),H-P+18,{'text-anchor':'middle','font-size':11}));
   });
   s.appendChild(txt(opts.ylab,P-8,P-14,{'text-anchor':'start','font-size':10}));
