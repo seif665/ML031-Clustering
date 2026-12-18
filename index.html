@@ -402,7 +402,7 @@ function run(){
   const rows=DATA.cols.map((k,i)=>({k,i,v:v[i],pm:mean[i],om:otherMean[i],
       c:Math.abs(v[i]-otherMean[i])-Math.abs(v[i]-mean[i])}))
     .sort((a,b)=>b.c-a.c).slice(0,3);
-  const bullets=rows.map(r=>`<li><b>${AR[r.k]}:</b> ${fmt(r.v)} — متوسط مجموعتك ${fmt(r.pm)}، ومتوسط المجموعة التانية ${fmt(r.om)}</li>`).join('');
+  const bullets=rows.map(r=>`<li><b>${AR[r.k]}:</b> ${fmt(r.v)} · مجموعتك ${fmt(r.pm)} · التانية ${fmt(r.om)}</li>`).join('');
   const r=document.getElementById('result');
   r.className='result';
   r.innerHTML=`<span class="tag" style="background:${c.color}22;color:${c.color};border:1px solid ${c.color}55">${c.short}</span>
