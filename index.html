@@ -398,14 +398,11 @@ function run(){
   const total=v.reduce((a,b)=>a+b,0);
   const dist0=Math.round(d[0]*100)/100, dist1=Math.round(d[1]*100)/100;
   const margin=Math.round(Math.abs(d[0]-d[1])/(d[0]+d[1])*100);
-  const mean=DATA.profile_raw[String(idx)];
-  const rows=DATA.cols.map((k,i)=>({k,i,ratio:v[i]/Math.max(mean[i],1)-1}))
-              .sort((a,b)=>Math.abs(b.ratio)-Math.abs(a.ratio)).slice(0,3);
-  const bullets=rows.map(r=>{
-    const pct=Math.round(Math.abs(r.ratio)*100);
-    const dir=r.ratio>0?'أعلى':'أقل';
-    return `<li><b>${AR[r.k]}:</b> ${fmt(v[r.i])} · ${dir} من متوسط المجموعة (${fmt(mean[r.i])}) بحوالي ${pct}%</li>`;
-  }).join('');
+  const mean=DATA.profile_raw[String(idx)], otherMean=DATA.profile_raw[String(1-idx)];
+  const rows=DATA.cols.map((k,i)=>({k,i,v:v[i],pm:mean[i],om:otherMean[i],
+      c:Math.abs(v[i]-otherMean[i])-Math.abs(v[i]-mean[i])}))
+    .sort((a,b)=>b.c-a.c).slice(0,3);
+  const bullets=rows.map(r=>`<li><b>${AR[r.k]}:</b> ${fmt(r.v)} — متوسط مجموعتك ${fmt(r.pm)}، ومتوسط المجموعة التانية ${fmt(r.om)}</li>`).join('');
   const r=document.getElementById('result');
   r.className='result';
   r.innerHTML=`<span class="tag" style="background:${c.color}22;color:${c.color};border:1px solid ${c.color}55">${c.short}</span>
@@ -415,7 +412,7 @@ function run(){
       <div class="bar"><span>قرب ${CLUSTER[1].short}</span><div class="track"><div class="fill" style="width:${Math.max(4,100-(d[1]/(d[0]+d[1]))*100)}%;background:${C1}"></div></div></div>
     </div>
     <div class="small" style="margin-top:8px">المسافة للمجموعة 0 = ${dist0} · للمجموعة 1 = ${dist1} · الفرق بينهم ${margin}% من مجموع المسافتين.</div>
-    <div class="why" style="margin-top:10px"><b>ليه؟</b> أقرب المنتجات لسلوك المجموعة ${idx}:</div>
+    <div class="why" style="margin-top:10px"><b>ليه؟</b> أقرب 3 منتجات بتوضح الفرق:</div>
     <ul>${bullets}</ul>`;
 }
 
